@@ -121,7 +121,7 @@ También se puede realizar mediante el siguiente comando: dotnet restore
 
 ### 5. Configurar el administrador inicial
 
-Desde una terminal ubicada en la carpeta que contiene el archivo .csproj, ejecutar:
+Desde una terminal ubicada en la carpeta que contiene el Proyecto SistemaGestionAcademica, ejecutar:
 
 dotnet user-secrets set "AdministradorInicial:Contrasena" "SU_CONTRASENA_SEGURA"
 
