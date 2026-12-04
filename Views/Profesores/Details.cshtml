@@ -1,0 +1,81 @@
+@model SistemaGestionAcademica.Models.Profesore
+
+@{
+    ViewData["Title"] = "Detalles del profesor";
+}
+
+<div class="dashboard-header">
+    <h1>Detalles del profesor</h1>
+    <p>Consulta la información personal y académica del profesor.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información general</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código del profesor
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdProfesor
+        </dd>
+
+        <dt class="col-sm-4">
+            Cédula
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Cedula
+        </dd>
+
+        <dt class="col-sm-4">
+            Nombre
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Nombre
+        </dd>
+
+        <dt class="col-sm-4">
+            Apellidos
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Apellido
+        </dd>
+
+        <dt class="col-sm-4">
+            Cuenta de usuario
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdUsuarioNavigation.NombreUsuario
+        </dd>
+
+        <dt class="col-sm-4">
+            Materia asignada
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdMateriaNavigation.NombreMateria
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.IdProfesor"
+       class="btn btn-primary px-4">
+        Editar profesor
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary px-4">
+        Volver a profesores
+    </a>
+
+</div>

@@ -1,0 +1,96 @@
+@model SistemaGestionAcademica.Models.Profesore
+
+@{
+    ViewData["Title"] = "Eliminar profesor";
+}
+
+<div class="dashboard-header">
+    <h1>Eliminar profesor</h1>
+    <p>Confirma la eliminación del profesor seleccionado.</p>
+</div>
+
+<div class="content-card">
+
+    <div class="alert alert-danger">
+
+        <h5>Confirmar eliminación</h5>
+
+        <p class="mb-0">
+            ¿Está seguro de que desea eliminar este profesor?
+            Esta acción no se puede deshacer.
+        </p>
+
+    </div>
+
+    <h4 class="mt-4">Información del profesor</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código del profesor
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdProfesor
+        </dd>
+
+        <dt class="col-sm-4">
+            Cédula
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Cedula
+        </dd>
+
+        <dt class="col-sm-4">
+            Nombre completo
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Nombre @Model.Apellido
+        </dd>
+
+        <dt class="col-sm-4">
+            Cuenta de usuario
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdUsuarioNavigation.NombreUsuario
+        </dd>
+
+        <dt class="col-sm-4">
+            Materia asignada
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdMateriaNavigation.NombreMateria
+        </dd>
+
+    </dl>
+
+    <div class="alert alert-light border">
+
+        La cuenta de usuario asociada no será eliminada.
+        Podrá administrarla desde el módulo de Usuarios.
+
+    </div>
+
+    <hr />
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.IdProfesor"
+          method="post">
+
+        <button type="submit"
+                class="btn btn-danger px-4">
+            Eliminar profesor
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

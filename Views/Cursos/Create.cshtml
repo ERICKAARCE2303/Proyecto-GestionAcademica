@@ -1,0 +1,128 @@
+@model SistemaGestionAcademica.Models.CursoViewModel
+
+@{
+    ViewData["Title"] = "Nuevo curso";
+}
+
+<div class="dashboard-header">
+    <h1>Nuevo curso</h1>
+    <p>Registra un curso y asigna el profesor encargado.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información del curso</h4>
+
+    <form asp-action="Create" method="post" class="mt-4">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="IdMateria"
+                       class="form-label"></label>
+
+                <select asp-for="IdMateria"
+                        asp-items="ViewBag.IdMateria"
+                        class="form-select">
+
+                    <option value="0">
+                        Seleccione una materia
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="IdMateria"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Grado"
+                       class="form-label"></label>
+
+                <select asp-for="Grado"
+                        asp-items="ViewBag.Grado"
+                        class="form-select">
+
+                    <option value="0">
+                        Seleccione un grado
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Grado"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Seccion"
+                       class="form-label"></label>
+
+                <input asp-for="Seccion"
+                       class="form-control"
+                       placeholder="Ejemplo: A"
+                       maxlength="10"
+                       style="text-transform: uppercase;" />
+
+                <span asp-validation-for="Seccion"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="IdProfesor"
+                       class="form-label"></label>
+
+                <select asp-for="IdProfesor"
+                        asp-items="ViewBag.IdProfesor"
+                        class="form-select"
+                        data-url="@Url.Action("ObtenerProfesores", "Cursos")">
+
+                    <option value="0">
+                        Seleccione un profesor
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="IdProfesor"
+                      class="text-danger"></span>
+
+                <div class="form-text" id="mensajeProfesores">
+                    Solo se muestran profesores de la materia seleccionada.
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <button type="submit"
+                class="btn btn-primary px-4">
+            Guardar curso
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/js/cursos.js" asp-append-version="true"></script>
+}

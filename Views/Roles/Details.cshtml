@@ -1,0 +1,81 @@
+@model SistemaGestionAcademica.Models.Role
+
+@{
+    ViewData["Title"] = "Detalles del rol";
+}
+
+<div class="dashboard-header">
+    <h1>Detalles del rol</h1>
+    <p>Información y permisos del rol seleccionado.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información general</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-3">Código del rol</dt>
+        <dd class="col-sm-9">@Model.IdRol</dd>
+
+        <dt class="col-sm-3">Nombre del rol</dt>
+        <dd class="col-sm-9">@Model.NombreRol</dd>
+
+    </dl>
+
+    <hr />
+
+    <h4 class="mt-4">Descripción y permisos</h4>
+
+    @if (Model.NombreRol == "Administrador")
+    {
+        <p class="text-muted">
+            Responsable de administrar la información
+            general del sistema académico.
+        </p>
+
+        <ul class="lh-lg">
+            <li>Administrar usuarios y asignar roles.</li>
+            <li>Consultar los roles del sistema.</li>
+            <li>Administrar estudiantes y profesores.</li>
+            <li>Administrar materias y cursos.</li>
+            <li>Gestionar las matrículas de estudiantes.</li>
+        </ul>
+    }
+    else if (Model.NombreRol == "Profesor")
+    {
+        <p class="text-muted">
+            Responsable de gestionar las calificaciones
+            de los estudiantes de sus cursos asignados.
+        </p>
+
+        <ul class="lh-lg">
+            <li>Consultar sus cursos asignados.</li>
+            <li>Consultar los estudiantes de sus cursos.</li>
+            <li>Registrar y modificar calificaciones.</li>
+            <li>Gestionar anotaciones de estudiantes.</li>
+            <li>Consultar porcentajes y notas finales.</li>
+        </ul>
+    }
+    else if (Model.NombreRol == "Estudiante")
+    {
+        <p class="text-muted">
+            Usuario que consulta su información académica.
+        </p>
+
+        <ul class="lh-lg">
+            <li>Consultar sus propias calificaciones.</li>
+            <li>Consultar sus porcentajes obtenidos.</li>
+            <li>Consultar sus notas finales.</li>
+            <li>Consultar las anotaciones de sus profesores.</li>
+        </ul>
+    }
+
+    <hr />
+
+    <a asp-action="Index"
+       class="btn btn-primary px-4">
+        Volver a roles
+    </a>
+
+</div>

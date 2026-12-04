@@ -1,0 +1,84 @@
+@model SistemaGestionAcademica.Models.Matricula
+
+@{
+    ViewData["Title"] = "Eliminar matrícula";
+}
+
+<div class="dashboard-header">
+    <h2>Eliminar matrícula</h2>
+    <p>Confirma la eliminación de la matrícula seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <div class="alert alert-danger">
+
+        <strong>¿Está seguro de eliminar esta matrícula?</strong>
+
+        <p class="mb-0 mt-2">
+            Esta acción eliminará también las calificaciones
+            y anotaciones asociadas a la matrícula.
+            No se podrá deshacer.
+        </p>
+
+    </div>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">Código</dt>
+        <dd class="col-sm-8">
+            @Model.IdMatricula
+        </dd>
+
+        <dt class="col-sm-4">Cédula del estudiante</dt>
+        <dd class="col-sm-8">
+            @Model.IdEstudianteNavigation.Cedula
+        </dd>
+
+        <dt class="col-sm-4">Estudiante</dt>
+        <dd class="col-sm-8">
+            @Model.IdEstudianteNavigation.Nombre
+            @Model.IdEstudianteNavigation.Apellido
+        </dd>
+
+        <dt class="col-sm-4">Materia</dt>
+        <dd class="col-sm-8">
+            @Model.IdCursoNavigation.IdMateriaNavigation.NombreMateria
+        </dd>
+
+        <dt class="col-sm-4">Grado</dt>
+        <dd class="col-sm-8">
+            @(Model.IdCursoNavigation.Grado)°
+        </dd>
+
+        <dt class="col-sm-4">Sección</dt>
+        <dd class="col-sm-8">
+            @Model.IdCursoNavigation.Seccion
+        </dd>
+
+        <dt class="col-sm-4">Actividades asociadas</dt>
+        <dd class="col-sm-8">
+            @Model.Calificaciones.Count
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.IdMatricula"
+          method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Eliminar matrícula
+        </button>
+
+        <a asp-action="MatriculasEstudiante"
+           asp-route-id="@Model.IdEstudiante"
+           class="btn btn-outline-secondary">
+            Volver
+        </a>
+
+    </form>
+
+</div>

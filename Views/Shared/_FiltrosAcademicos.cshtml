@@ -1,0 +1,124 @@
+﻿@{
+    var conteos = (Dictionary<int, int>)ViewBag.Conteos;
+    var secciones = (List<string>)ViewBag.Secciones;
+
+    int? gradoActual = ViewBag.Grado;
+    string? seccionActual = ViewBag.Seccion;
+    string? buscarActual = ViewBag.Buscar;
+
+    string[] grados =
+    {
+        "Primero", "Segundo", "Tercero",
+        "Cuarto", "Quinto", "Sexto"
+    };
+}
+
+<div class="row g-3 mb-4">
+
+    @for (int i = 1; i <= 6; i++)
+    {
+        <div class="col-md-4 col-xl-2">
+
+            <a asp-action="Index"
+               asp-route-grado="@i"
+               class="text-decoration-none">
+
+                <div class="tarjeta-grado
+                    @(gradoActual == i ? "grado-activo" : "")">
+
+                    <div class="fw-semibold">
+                        @grados[i - 1]
+                    </div>
+
+                    <div class="fs-3 fw-bold mt-2">
+                        @(conteos.ContainsKey(i) ? conteos[i] : 0)
+                    </div>
+
+                    <small>Estudiantes</small>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+</div>
+
+<div class="content-card mb-4">
+
+    <form asp-action="Index" method="get">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-3">
+
+                <label class="form-label">Grado</label>
+
+                <select name="grado" class="form-select"
+                        onchange="this.form.elements['seccion'].value=''; this.form.submit();">
+
+                    <option value="">Todos los grados</option>
+
+                    @for (int i = 1; i <= 6; i++)
+                    {
+                        <option value="@i"
+                                selected="@(gradoActual == i)">
+                            @grados[i - 1]
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">Sección</label>
+
+                <select name="seccion" class="form-select">
+
+                    <option value="">Todas las secciones</option>
+
+                    @foreach (var seccion in secciones)
+                    {
+                        <option value="@seccion"
+                                selected="@(seccionActual == seccion)">
+                            @seccion
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label">Buscar estudiante</label>
+
+                <input name="buscar"
+                       value="@buscarActual"
+                       class="form-control"
+                       placeholder="Nombre o cédula" />
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Buscar
+                </button>
+
+            </div>
+
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary btn-sm mt-3">
+            Limpiar filtros
+        </a>
+
+    </form>
+
+</div>

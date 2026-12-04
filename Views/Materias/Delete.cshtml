@@ -1,0 +1,65 @@
+@model SistemaGestionAcademica.Models.Materia
+
+@{
+    ViewData["Title"] = "Eliminar materia";
+}
+
+<div class="dashboard-header">
+    <h1>Eliminar materia</h1>
+    <p>Confirma la eliminación de la materia seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <div class="alert alert-danger">
+
+        <h5>Confirmar eliminación</h5>
+
+        <p class="mb-0">
+            ¿Está seguro de que desea eliminar esta materia?
+            Esta acción no se puede deshacer.
+        </p>
+
+    </div>
+
+    <h4 class="mt-4">Información de la materia</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código de la materia
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdMateria
+        </dd>
+
+        <dt class="col-sm-4">
+            Nombre de la materia
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.NombreMateria
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.IdMateria"
+          method="post">
+
+        <button type="submit"
+                class="btn btn-danger px-4">
+            Eliminar materia
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

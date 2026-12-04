@@ -1,0 +1,122 @@
+﻿@model SistemaGestionAcademica.Models.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Gestión Académica</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/login.css" />
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="panel-informativo">
+
+            <div class="marca">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48" height="48" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M22 10L12 5 2 10l10 5 10-5Z" />
+                    <path d="M6 12v6c3 3 9 3 12 0v-6" />
+                    <path d="M22 10v7" />
+                </svg>
+
+                <span>Gestión Académica</span>
+            </div>
+
+            <div class="contenido-informativo">
+                <span class="etiqueta">EDUCACIÓN PRIMARIA</span>
+
+                <h1>Sistema de Gestión Académica</h1>
+
+                <p>
+                    Una plataforma para la administración,
+                    consulta y seguimiento del rendimiento académico.
+                </p>
+            </div>
+
+            <div class="pie-informativo">
+                Administración · Profesores · Estudiantes
+            </div>
+
+        </section>
+
+        <section class="panel-formulario">
+
+            <div class="formulario">
+
+                <span class="etiqueta-acceso">PORTAL ACADÉMICO</span>
+
+                <h2>Bienvenido</h2>
+
+                <p class="descripcion">
+                    Ingresa tus credenciales para acceder al sistema.
+                </p>
+
+                <form asp-controller="Login"
+                      asp-action="Index"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="NombreUsuario"
+                               class="form-label"></label>
+
+                        <input asp-for="NombreUsuario"
+                               class="form-control"
+                               placeholder="Ingrese su usuario"
+                               autocomplete="username" />
+
+                        <span asp-validation-for="NombreUsuario"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Contrasena"
+                               class="form-label"></label>
+
+                        <input asp-for="Contrasena"
+                               type="password"
+                               class="form-control"
+                               placeholder="Ingrese su contraseña"
+                               autocomplete="current-password" />
+
+                        <span asp-validation-for="Contrasena"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn-ingresar">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <div class="pie-formulario">
+                    Sistema de Gestión Académica &copy; 2026
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

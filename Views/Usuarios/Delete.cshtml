@@ -1,0 +1,73 @@
+@model SistemaGestionAcademica.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar usuario";
+}
+
+<div class="dashboard-header">
+    <h1>Eliminar usuario</h1>
+    <p>Confirma la eliminación de la cuenta seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <div class="alert alert-danger">
+
+        <h5>Confirmar eliminación</h5>
+
+        <p class="mb-0">
+            ¿Está seguro de que desea eliminar este usuario?
+            Esta acción no se puede deshacer.
+        </p>
+
+    </div>
+
+    <h4 class="mt-4">Información del usuario</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-3">
+            Código del usuario
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.IdUsuario
+        </dd>
+
+        <dt class="col-sm-3">
+            Nombre de usuario
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.NombreUsuario
+        </dd>
+
+        <dt class="col-sm-3">
+            Rol asignado
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.IdRolNavigation.NombreRol
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.IdUsuario"
+          method="post">
+
+        <button type="submit"
+                class="btn btn-danger px-4">
+            Eliminar usuario
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

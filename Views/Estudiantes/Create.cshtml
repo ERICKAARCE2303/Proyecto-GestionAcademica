@@ -1,0 +1,159 @@
+@model SistemaGestionAcademica.Models.EstudianteViewModel
+
+@{
+    ViewData["Title"] = "Nuevo estudiante";
+}
+
+<div class="dashboard-header">
+    <h1>Nuevo estudiante</h1>
+    <p>Registra la información personal y la cuenta de acceso del estudiante.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información del estudiante</h4>
+
+    <form asp-action="Create" method="post" class="mt-4">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Cedula"
+                       class="form-label"></label>
+
+                <input asp-for="Cedula"
+                       class="form-control"
+                       placeholder="Ingrese la cédula"
+                       maxlength="20" />
+
+                <span asp-validation-for="Cedula"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Nombre"
+                       class="form-label"></label>
+
+                <input asp-for="Nombre"
+                       class="form-control"
+                       placeholder="Ingrese el nombre"
+                       maxlength="100" />
+
+                <span asp-validation-for="Nombre"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Apellido"
+                       class="form-label"></label>
+
+                <input asp-for="Apellido"
+                       class="form-control"
+                       placeholder="Ingrese los apellidos"
+                       maxlength="100" />
+
+                <span asp-validation-for="Apellido"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="IdUsuario"
+                       class="form-label"></label>
+
+                <select asp-for="IdUsuario"
+                        asp-items="ViewBag.IdUsuario"
+                        class="form-select">
+
+                    <option value="0">
+                        Seleccione una cuenta de usuario
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="IdUsuario"
+                      class="text-danger"></span>
+
+                <div class="form-text">
+                    Solo se muestran las cuentas disponibles
+                    con el rol Estudiante.
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <hr />
+
+        <h5 class="mb-3">Información académica</h5>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Grado"
+                       class="form-label"></label>
+
+                <select asp-for="Grado" class="form-select">
+                    <option value="0">Seleccione un grado</option>
+                    <option value="1">Primero</option>
+                    <option value="2">Segundo</option>
+                    <option value="3">Tercero</option>
+                    <option value="4">Cuarto</option>
+                    <option value="5">Quinto</option>
+                    <option value="6">Sexto</option>
+                </select>
+
+                <span asp-validation-for="Grado"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Seccion"
+                       class="form-label"></label>
+
+                <input asp-for="Seccion"
+                       class="form-control"
+                       maxlength="10"
+                       placeholder="Ejemplo: A"
+                       style="text-transform: uppercase;" />
+
+                <span asp-validation-for="Seccion"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary px-4">
+            Guardar estudiante
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

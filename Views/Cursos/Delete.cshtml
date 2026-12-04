@@ -1,0 +1,95 @@
+@model SistemaGestionAcademica.Models.Curso
+
+@{
+    ViewData["Title"] = "Eliminar curso";
+}
+
+<div class="dashboard-header">
+    <h1>Eliminar curso</h1>
+    <p>Confirma la eliminación del curso seleccionado.</p>
+</div>
+
+<div class="content-card">
+
+    <div class="alert alert-danger">
+
+        <h5>Confirmar eliminación</h5>
+
+        <p class="mb-0">
+            ¿Está seguro de que desea eliminar este curso?
+            Esta acción no se puede deshacer.
+        </p>
+
+    </div>
+
+    <h4 class="mt-4">Información del curso</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código del curso
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdCurso
+        </dd>
+
+        <dt class="col-sm-4">
+            Materia
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdMateriaNavigation.NombreMateria
+        </dd>
+
+        <dt class="col-sm-4">
+            Grado
+        </dt>
+
+        <dd class="col-sm-8">
+            @(Model.Grado)°
+        </dd>
+
+        <dt class="col-sm-4">
+            Sección
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Seccion
+        </dd>
+
+        <dt class="col-sm-4">
+            Profesor encargado
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Profesore.Nombre
+            @Model.Profesore.Apellido
+        </dd>
+
+    </dl>
+
+    <div class="alert alert-light border">
+        No se podrán eliminar cursos que tengan
+        estudiantes matriculados.
+    </div>
+
+    <hr />
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.IdCurso"
+          method="post">
+
+        <button type="submit"
+                class="btn btn-danger px-4">
+            Eliminar curso
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

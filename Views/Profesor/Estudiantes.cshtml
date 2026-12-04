@@ -1,0 +1,181 @@
+﻿@model IEnumerable<SistemaGestionAcademica.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Estudiantes del curso";
+}
+
+<div class="dashboard-header">
+
+    <h2>Estudiantes del curso</h2>
+
+    <p>
+        @ViewBag.NombreMateria — Grado @ViewBag.Grado,
+        sección @ViewBag.Seccion
+    </p>
+
+</div>
+
+<div class="content-card">
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+
+        <div class="curso-icono">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="28"
+                 height="28"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6
+                         a4 4 0 0 0-4 4v2" />
+
+                <circle cx="9" cy="7" r="4" />
+
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <p class="text-muted mb-1">
+                Estudiantes matriculados
+            </p>
+
+            <h3 class="mb-0">
+                @ViewBag.TotalEstudiantes
+            </h3>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Estudiantes"
+          method="get"
+          class="row g-2 mb-4">
+
+        <input type="hidden"
+               name="id"
+               value="@ViewBag.IdCurso" />
+
+        <div class="col-md-8">
+
+            <input type="text"
+                   name="buscar"
+                   value="@ViewBag.Buscar"
+                   class="form-control"
+                   placeholder="Buscar por nombre o cédula..." />
+
+        </div>
+
+        <div class="col-md-auto">
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+
+                Buscar
+
+            </button>
+
+        </div>
+
+        <div class="col-md-auto">
+
+            <a asp-action="Estudiantes"
+               asp-route-id="@ViewBag.IdCurso"
+               class="btn btn-outline-secondary w-100">
+
+                Limpiar
+
+            </a>
+
+        </div>
+
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-4">
+
+            <h5>No se encontraron estudiantes</h5>
+
+            <p class="text-muted mb-0">
+                No hay estudiantes matriculados que
+                coincidan con la consulta.
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Cédula</th>
+                        <th>Nombre completo</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.IdEstudianteNavigation.Cedula
+                            </td>
+
+                            <td>
+                                @item.IdEstudianteNavigation.Nombre
+                                @item.IdEstudianteNavigation.Apellido
+                            </td>
+
+                            <td class="text-end">
+
+                                <a asp-action="Calificaciones"
+                                   asp-route-id="@item.IdMatricula"
+                                   class="btn btn-primary btn-sm">
+
+                                    Calificaciones
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <div class="mt-4">
+
+        <a asp-action="MisCursos"
+           class="btn btn-outline-secondary">
+
+            Volver a mis cursos
+
+        </a>
+
+    </div>
+
+</div>

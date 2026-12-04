@@ -1,0 +1,57 @@
+@model SistemaGestionAcademica.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalles del usuario";
+}
+
+<div class="dashboard-header">
+    <h1>Detalles del usuario</h1>
+    <p>Consulta la información de la cuenta seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información general</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-3">
+            Código del usuario
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.IdUsuario
+        </dd>
+
+        <dt class="col-sm-3">
+            Nombre de usuario
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.NombreUsuario
+        </dd>
+
+        <dt class="col-sm-3">
+            Rol asignado
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.IdRolNavigation.NombreRol
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.IdUsuario"
+       class="btn btn-primary px-4">
+        Editar usuario
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary px-4">
+        Volver a usuarios
+    </a>
+
+</div>

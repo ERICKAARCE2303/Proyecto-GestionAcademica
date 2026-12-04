@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Panel principal";
+}
+
+<div class="dashboard-header">
+    <h2>
+    Bienvenido, @(User.FindFirst("NombreCompleto")?.Value
+        ?? User.Identity?.Name)
+</h2>
+    <p>Sistema de Gestión Académica</p>
+</div>
+
+@if (User.IsInRole("Administrador"))
+{
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M22 10L12 5 2 10l10 5 10-5Z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        <path d="M22 10v6" />
+                    </svg>
+                </div>
+
+                <h3>@ViewBag.TotalEstudiantes</h3>
+                <p>Estudiantes registrados</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M2 21v-2a7 7 0 0 1 14 0v2" />
+                        <path d="M17 4a4 4 0 0 1 0 8" />
+                        <path d="M22 21v-2a6 6 0 0 0-4-6" />
+                    </svg>
+                </div>
+
+                <h3>@ViewBag.TotalProfesores</h3>
+                <p>Profesores registrados</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2" />
+                        <path d="M12 6c3-3 7-3 10-2v15c-4-1-7-1-10 2" />
+                        <path d="M12 6v15" />
+                    </svg>
+                </div>
+
+                <h3>@ViewBag.TotalCursos</h3>
+                <p>Cursos registrados</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="4" y="4" width="16" height="18" rx="2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" />
+                        <path d="M8 11h8M8 15h8M8 19h5" />
+                    </svg>
+                </div>
+
+                <h3>@ViewBag.TotalMatriculas</h3>
+                <p>Matrículas registradas</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+        <h4>Administración académica</h4>
+
+        <p class="text-muted mb-0">
+            Desde este panel puedes administrar los usuarios,
+            estudiantes, profesores, materias, cursos y matrículas
+            del sistema. Selecciona una opción del menú lateral
+            para comenzar.
+        </p>
+    </div>
+}
+else if (User.IsInRole("Profesor"))
+{
+    <div class="content-card">
+        <h4>Gestión de cursos</h4>
+
+        <p class="text-muted">
+            Consulta tus cursos asignados, registra las calificaciones
+            de tus estudiantes y administra sus anotaciones.
+        </p>
+
+        <a asp-controller="Profesor"
+           asp-action="MisCursos"
+           class="btn btn-primary">
+            Consultar mis cursos
+        </a>
+    </div>
+}
+else if (User.IsInRole("Estudiante"))
+{
+    <div class="content-card">
+        <h4>Información académica</h4>
+
+        <p class="text-muted">
+            Consulta tus calificaciones, porcentajes obtenidos
+            y anotaciones registradas por tus profesores.
+        </p>
+
+        <a asp-controller="Estudiante"
+           asp-action="MisCalificaciones"
+           class="btn btn-primary">
+            Consultar mis calificaciones
+        </a>
+    </div>
+}

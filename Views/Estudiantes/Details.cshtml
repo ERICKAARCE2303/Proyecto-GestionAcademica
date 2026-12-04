@@ -1,0 +1,83 @@
+@model SistemaGestionAcademica.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Detalles del estudiante";
+}
+
+<div class="dashboard-header">
+    <h1>Detalles del estudiante</h1>
+    <p>Consulta la información personal y la cuenta de acceso del estudiante.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información general</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código del estudiante
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdEstudiante
+        </dd>
+
+        <dt class="col-sm-4">
+            Cédula
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Cedula
+        </dd>
+
+        <dt class="col-sm-4">
+            Nombre
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Nombre
+        </dd>
+
+        <dt class="col-sm-4">
+            Apellidos
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.Apellido
+        </dd>
+
+        <dt class="col-sm-4">
+            Cuenta de usuario
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdUsuarioNavigation.NombreUsuario
+        </dd>
+
+        <dt class="col-sm-4">Grado</dt>
+        <dd class="col-sm-8">
+            @(Model.Grado)°
+        </dd>
+
+        <dt class="col-sm-4">Sección</dt>
+        <dd class="col-sm-8">
+            @Model.Seccion
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.IdEstudiante"
+       class="btn btn-primary px-4">
+        Editar estudiante
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary px-4">
+        Volver a estudiantes
+    </a>
+
+</div>

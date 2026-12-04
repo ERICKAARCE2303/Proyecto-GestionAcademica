@@ -1,0 +1,49 @@
+@model SistemaGestionAcademica.Models.Materia
+
+@{
+    ViewData["Title"] = "Detalles de la materia";
+}
+
+<div class="dashboard-header">
+    <h1>Detalles de la materia</h1>
+    <p>Consulta la información de la materia seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información general</h4>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">
+            Código de la materia
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.IdMateria
+        </dd>
+
+        <dt class="col-sm-4">
+            Nombre de la materia
+        </dt>
+
+        <dd class="col-sm-8">
+            @Model.NombreMateria
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.IdMateria"
+       class="btn btn-primary px-4">
+        Editar materia
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary px-4">
+        Volver a materias
+    </a>
+
+</div>

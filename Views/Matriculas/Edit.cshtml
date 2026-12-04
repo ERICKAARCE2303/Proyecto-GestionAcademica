@@ -1,0 +1,101 @@
+@model SistemaGestionAcademica.Models.MatriculaViewModel
+
+@{
+    ViewData["Title"] = "Editar matrícula";
+}
+
+<div class="dashboard-header">
+    <h2>Editar matrícula</h2>
+    <p>Modifica la información de una matrícula registrada.</p>
+</div>
+
+<div class="content-card">
+
+    <h5 class="mb-4">Información de la matrícula</h5>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.IdMatricula"
+          method="post">
+
+        <input type="hidden" asp-for="IdMatricula" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="IdEstudiante"
+                       class="form-label"></label>
+
+                <select asp-for="IdEstudiante"
+                        class="form-select"
+                        asp-items="ViewBag.IdEstudiante">
+
+                    <option value="0">
+                        Seleccione un estudiante
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="IdEstudiante"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="IdCurso"
+                       class="form-label"></label>
+
+                <select asp-for="IdCurso"
+                    class="form-select"
+                    asp-items="ViewBag.IdCurso"
+                    data-url="@Url.Action("ObtenerCursos", "Matriculas")">
+
+                <option value="0">
+                    Seleccione un curso
+                </option>
+
+            </select>
+
+            <div class="form-text" id="mensajeCursos">
+                Solo se muestran cursos del grado y sección del estudiante.
+            </div>
+
+                <span asp-validation-for="IdCurso"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <div class="alert alert-light border mt-3">
+            Solo se pueden modificar las matrículas que
+            todavía no contienen notas ni anotaciones.
+        </div>
+
+        <hr />
+
+        <button type="submit" class="btn btn-primary">
+            Guardar cambios
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/js/matriculas.js"
+            asp-append-version="true"></script>
+}

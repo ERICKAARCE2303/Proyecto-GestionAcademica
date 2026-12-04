@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Gestión Académica</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="36" height="36"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M22 10L12 5 2 10l10 5 10-5Z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    <path d="M22 10v6" />
+                </svg>
+
+                <div>
+                    <h5>Gestión Académica</h5>
+                    <span>Sistema educativo</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <div class="menu-title">MENÚ PRINCIPAL</div>
+
+                <a asp-controller="Home" asp-action="Index">
+                    Inicio
+                </a>
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <div class="menu-title">ADMINISTRACIÓN</div>
+
+                    <a asp-controller="Usuarios" asp-action="Index">
+                        Usuarios
+                    </a>
+
+                    <a asp-controller="Roles" asp-action="Index">
+                        Roles
+                    </a>
+
+                    <a asp-controller="Estudiantes" asp-action="Index">
+                        Estudiantes
+                    </a>
+
+                    <a asp-controller="Profesores" asp-action="Index">
+                        Profesores
+                    </a>
+
+                    <a asp-controller="Materias" asp-action="Index">
+                        Materias
+                    </a>
+
+                    <a asp-controller="Cursos" asp-action="Index">
+                        Cursos
+                    </a>
+
+                    <a asp-controller="Matriculas" asp-action="Index">
+                        Matrículas
+                    </a>
+                }
+
+                @if (User.IsInRole("Profesor"))
+                {
+                    <div class="menu-title">GESTIÓN ACADÉMICA</div>
+
+                    <a asp-controller="Profesor" asp-action="MisCursos">
+                        Mis cursos
+                    </a>
+                }
+
+                @if (User.IsInRole("Estudiante"))
+                {
+                    <div class="menu-title">INFORMACIÓN ACADÉMICA</div>
+
+                    <a asp-controller="Estudiante" asp-action="MisCalificaciones">
+                        Mis calificaciones
+                    </a>
+                }
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <form asp-controller="Login"
+                      asp-action="CerrarSesion"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="logout-button">
+                        Cerrar sesión
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+        <div class="main-container">
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+                    @ViewData["Title"]
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                        </svg>
+                    </div>
+
+                    <div class="user-information">
+                        @(User.FindFirst("NombreCompleto")?.Value
+                            ?? User.Identity?.Name)
+
+                        <span>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <text>Administrador</text>
+                            }
+                            else if (User.IsInRole("Profesor"))
+                            {
+                                <text>Profesor</text>
+                            }
+                            else if (User.IsInRole("Estudiante"))
+                            {
+                                <text>Estudiante</text>
+                            }
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="main-content">
+                @RenderBody()
+            </main>
+
+            <footer class="main-footer">
+                &copy; 2026 - Sistema de Gestión Académica
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

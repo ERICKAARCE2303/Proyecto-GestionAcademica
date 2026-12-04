@@ -1,0 +1,71 @@
+@model SistemaGestionAcademica.Models.Matricula
+
+@{
+    ViewData["Title"] = "Detalles de matrícula";
+}
+
+<div class="dashboard-header">
+    <h2>Detalles de matrícula</h2>
+    <p>Consulta la información de la matrícula seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <h5 class="mb-4">Información de la matrícula</h5>
+
+    <dl class="row">
+
+        <dt class="col-sm-4">Código</dt>
+        <dd class="col-sm-8">
+            @Model.IdMatricula
+        </dd>
+
+        <dt class="col-sm-4">Cédula del estudiante</dt>
+        <dd class="col-sm-8">
+            @Model.IdEstudianteNavigation.Cedula
+        </dd>
+
+        <dt class="col-sm-4">Estudiante</dt>
+        <dd class="col-sm-8">
+            @Model.IdEstudianteNavigation.Nombre
+            @Model.IdEstudianteNavigation.Apellido
+        </dd>
+
+        <dt class="col-sm-4">Materia</dt>
+        <dd class="col-sm-8">
+            @Model.IdCursoNavigation.IdMateriaNavigation.NombreMateria
+        </dd>
+
+        <dt class="col-sm-4">Grado</dt>
+        <dd class="col-sm-8">
+            @(Model.IdCursoNavigation.Grado)°
+        </dd>
+
+        <dt class="col-sm-4">Sección</dt>
+        <dd class="col-sm-8">
+            @Model.IdCursoNavigation.Seccion
+        </dd>
+
+        <dt class="col-sm-4">Profesor encargado</dt>
+        <dd class="col-sm-8">
+            @Model.IdCursoNavigation.Profesore.Nombre
+            @Model.IdCursoNavigation.Profesore.Apellido
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.IdMatricula"
+       class="btn btn-primary">
+        Editar
+    </a>
+
+    <a asp-action="MatriculasEstudiante"
+       asp-route-id="@Model.IdEstudiante"
+       class="btn btn-outline-secondary">
+        Volver
+    </a>
+
+</div>

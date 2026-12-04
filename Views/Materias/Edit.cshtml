@@ -1,0 +1,67 @@
+@model SistemaGestionAcademica.Models.Materia
+
+@{
+    ViewData["Title"] = "Editar materia";
+}
+
+<div class="dashboard-header">
+    <h1>Editar materia</h1>
+    <p>Modifica la información de la materia seleccionada.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información de la materia</h4>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.IdMateria"
+          method="post"
+          class="mt-4">
+
+        <input type="hidden" asp-for="IdMateria" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="NombreMateria"
+                       class="form-label">
+                    Nombre de la materia
+                </label>
+
+                <input asp-for="NombreMateria"
+                       class="form-control"
+                       maxlength="100"
+                       required />
+
+                <span asp-validation-for="NombreMateria"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <button type="submit"
+                class="btn btn-primary px-4">
+            Guardar cambios
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

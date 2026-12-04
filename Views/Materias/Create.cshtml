@@ -1,0 +1,63 @@
+@model SistemaGestionAcademica.Models.Materia
+
+@{
+    ViewData["Title"] = "Nueva materia";
+}
+
+<div class="dashboard-header">
+    <h1>Nueva materia</h1>
+    <p>Registra una materia dentro del sistema académico.</p>
+</div>
+
+<div class="content-card">
+
+    <h4>Información de la materia</h4>
+
+    <form asp-action="Create" method="post" class="mt-4">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="NombreMateria"
+                       class="form-label">
+                    Nombre de la materia
+                </label>
+
+                <input asp-for="NombreMateria"
+                       class="form-control"
+                       placeholder="Ingrese el nombre de la materia"
+                       maxlength="100"
+                       required />
+
+                <span asp-validation-for="NombreMateria"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <button type="submit"
+                class="btn btn-primary px-4">
+            Guardar materia
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

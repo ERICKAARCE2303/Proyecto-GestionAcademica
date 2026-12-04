@@ -1,0 +1,105 @@
+@model IEnumerable<SistemaGestionAcademica.Models.Profesore>
+
+@{
+    ViewData["Title"] = "Gestión de profesores";
+}
+
+<div class="dashboard-header">
+    <h1>Gestión de profesores</h1>
+    <p>Administra la información de los profesores del centro educativo.</p>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="content-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="mb-0">Profesores registrados</h4>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo profesor
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th>Nombre completo</th>
+                    <th>Usuario</th>
+                    <th>Materia</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Cedula</td>
+
+                        <td>@item.Nombre @item.Apellido</td>
+
+                        <td>@item.IdUsuarioNavigation.NombreUsuario</td>
+
+                        <td>@item.IdMateriaNavigation.NombreMateria</td>
+
+                        <td class="text-end">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.IdProfesor"
+                               class="btn btn-outline-primary btn-sm">
+                                Detalles
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.IdProfesor"
+                               class="btn btn-primary btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.IdProfesor"
+                               class="btn btn-outline-danger btn-sm">
+                                Eliminar
+                            </a>
+
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5"
+                            class="text-center text-muted py-4">
+                            No hay profesores registrados.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

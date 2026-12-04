@@ -1,0 +1,203 @@
+﻿@model SistemaGestionAcademica.Models.CalificacionesViewModel
+
+@{
+    ViewData["Title"] = "Detalle de calificaciones";
+}
+
+<div class="dashboard-header">
+
+    <h2>Detalle de calificaciones</h2>
+
+    <p>
+        @Model.NombreMateria — Grado @Model.Grado,
+        sección @Model.Seccion
+    </p>
+
+</div>
+
+<div class="content-card">
+
+    <h5 class="mb-1">
+        @Model.NombreEstudiante
+    </h5>
+
+    <p class="text-muted mb-0">
+        Cédula: @Model.Cedula
+    </p>
+
+</div>
+
+<div class="row g-3 mt-1">
+
+    <div class="col-md-6">
+
+        <div class="tarjeta-resultado">
+
+            <p>Porcentaje acumulado</p>
+
+            <h2>
+                @Model.PorcentajeAcumulado.ToString("0.00")%
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="tarjeta-resultado">
+
+            <p>Nota final</p>
+
+            <h2>
+                @Model.NotaFinal.ToString("0.00")
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <h5 class="mb-2">Resultados de evaluación</h5>
+
+    <p class="text-muted mb-4">
+        Consulta las calificaciones y anotaciones
+        registradas por tu profesor.
+    </p>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle tabla-calificaciones">
+
+            <thead>
+
+                <tr>
+                    <th>Actividad</th>
+                    <th>Valor porcentual</th>
+                    <th>Nota</th>
+                    <th>% ganado</th>
+                    <th>Anotación</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var actividad in Model.Actividades)
+                {
+                    <tr class="@(actividad.Habilitada
+                        ? ""
+                        : "actividad-deshabilitada")">
+
+                        <td>
+                            @actividad.Actividad
+                        </td>
+
+                        <td>
+                            @actividad.Porcentaje.ToString("0.###")%
+                        </td>
+
+                        <td>
+
+                            @if (!actividad.Habilitada)
+                            {
+                                <span>—</span>
+                            }
+                            else if (!actividad.Nota.HasValue)
+                            {
+                                <span class="text-muted">
+                                    0
+                                </span>
+
+                                <small class="d-block text-muted">
+                                    Pendiente
+                                </small>
+                            }
+                            else
+                            {
+                                <strong>
+                                    @actividad.Nota.Value.ToString("0.##")
+                                </strong>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            @if (actividad.Habilitada)
+                            {
+                                <span class="porcentaje-ganado">
+                                    @actividad.PorcentajeGanado.ToString("0.00")%
+                                </span>
+                            }
+                            else
+                            {
+                                <span>—</span>
+                            }
+
+                        </td>
+
+                        <td class="texto-anotacion">
+
+                            @if (!actividad.Habilitada)
+                            {
+                                <span>No aplica</span>
+                            }
+                            else if (string.IsNullOrWhiteSpace(
+                                actividad.Anotacion))
+                            {
+                                <span class="text-muted">
+                                    Sin anotaciones
+                                </span>
+                            }
+                            else
+                            {
+                                @actividad.Anotacion
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+            <tfoot>
+
+                <tr>
+
+                    <th>Total</th>
+
+                    <th>100%</th>
+
+                    <td></td>
+
+                    <th>
+                        @Model.PorcentajeAcumulado.ToString("0.00")%
+                    </th>
+
+                    <td></td>
+
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </div>
+
+    <div class="mt-4">
+
+        <a asp-action="MisCalificaciones"
+           class="btn btn-outline-secondary">
+
+            Volver a mis calificaciones
+
+        </a>
+
+    </div>
+
+</div>
